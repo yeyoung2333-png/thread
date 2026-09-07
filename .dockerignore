@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+diag
+*.log
+scratchpad
+# 로컬 전용/민감 파일은 이미지에 넣지 않음 (배포 후 볼륨/환경변수로 주입)
+config.json
+data.json
+data.json.tmp
+schedule.json
+session.json
+scripts

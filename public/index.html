@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threads 스튜디오</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="logo">🧵 Threads<span>스튜디오</span></div>
+    <button class="new-btn" data-view="craft">＋ 콘텐츠 생성하기</button>
+    <nav class="nav">
+      <a class="nav-item active" data-view="guide">🚀 시작 가이드</a>
+      <a class="nav-item" data-view="analyze">📊 분석 (키워드)</a>
+      <a class="nav-item" data-view="craft">✏️ 제작</a>
+      <a class="nav-item" data-view="topics">💡 주제 추천</a>
+      <a class="nav-item" data-view="calendar">🗓️ 캘린더 (예약)</a>
+      <a class="nav-item" data-view="account">🔗 SNS 계정 연동</a>
+      <a class="nav-item" data-view="settings">⚙️ 설정</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <!-- 상단바 -->
+    <header class="topbar">
+      <div class="brand-chip">
+        브랜드 정체성 · <span id="brandReadout">페르소나 미설정</span>
+      </div>
+      <div class="topbar-right">
+        <span id="aiState" class="badge" hidden>AI</span>
+        <span id="keyState" class="badge">키 확인 중…</span>
+        <span id="loginState" class="badge">세션 확인 중…</span>
+        <span class="email">yeyoung2333@gmail.com</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="views">
+
+        <!-- ===== 시작 가이드 (온보딩) ===== -->
+        <section id="view-guide" class="view active">
+          <div class="guide">
+            <div class="guide-hero">
+              <h1>🧵 Threads 스튜디오에 오신 걸 환영해요</h1>
+              <p>잘 터진 글을 <b>수집·분석</b>하고, 그 프레임으로 <b>새 글을 생성·발행</b>하는 워크플로우 도구입니다. 시작 전에 아래 준비만 하면 됩니다.</p>
+              <div class="intro-tip">✍️ 이미 쓰고 싶은 주제가 명확하다면? 아래 준비만 마친 뒤 <b>‘📊 분석’ 탭 ③에서 키워드를 바로 입력</b>하거나 <b>‘✏️ 제작’ 탭</b>에서 곧바로 글을 써도 돼요.</div>
+            </div>
+
+            <div class="notice">
+              <b>💳 AI 사용료는 각자 본인 부담이에요.</b>
+              이 앱의 추천·분석·생성은 <b>본인의 Anthropic(AI) API 키</b>로 동작합니다. 키는 <b>이 브라우저에만</b> 저장되고(서버에 저장되지 않음), AI 사용료는 <b>본인 Anthropic 계정</b>에 청구됩니다. 따라서 사용자마다 <b>자기 API 키를 발급</b>해 넣어야 합니다.
+            </div>
+
+            <div class="guide-step">
+              <div class="gnum">1</div>
+              <div class="gbody">
+                <h3>Anthropic API 키 발급하기</h3>
+                <ol>
+                  <li><b>console.anthropic.com</b> 접속 → 회원가입/로그인</li>
+                  <li>왼쪽 메뉴 <b>Billing(결제)</b> → <b>Add credits</b>로 크레딧 충전 (선불, 예: $5~). 결제수단 등록 필요</li>
+                  <li>왼쪽 메뉴 <b>API keys</b> → <b>Create Key</b> → 이름 입력 후 생성</li>
+                  <li>생성된 키 <b><code>sk-ant-...</code></b>를 <b>복사</b> (다시 표시되지 않으니 안전하게 보관)</li>
+                  <li>이 앱의 <b>⚙️ 설정</b> → API 키 칸에 붙여넣고 <b>저장</b></li>
+                  <li>상단 배지가 <b>“API 키 OK”</b>로 바뀌면 완료 ✅</li>
+                </ol>
+                <button class="link-btn" data-view="settings">→ 설정에서 API 키 입력하기</button>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="gnum">2</div>
+              <div class="gbody">
+                <h3>스레드(Threads) 로그인 연동</h3>
+                <ol>
+                  <li><b>🔗 SNS 계정 연동</b> → <b>로그인 세션 저장</b> 클릭</li>
+                  <li>열리는 Edge 창에서 스레드에 로그인 → <b>피드가 보일 때까지 끝까지</b> 완료 (발행 권한 확립)</li>
+                  <li>상단 배지가 <b>“로그인됨”</b>이 되면 완료 ✅</li>
+                </ol>
+                <button class="link-btn" data-view="account">→ 계정 연동하러 가기</button>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="gnum">3</div>
+              <div class="gbody">
+                <h3>페르소나 입력 → 키워드 추천</h3>
+                <ol>
+                  <li><b>📊 분석</b> 탭에서 <b>내 페르소나(브랜드 정체성)</b> 입력 → 자동 저장</li>
+                  <li><b>✨ 키워드 추천받기</b>로 나에게 맞는 검색 키워드를 추천받아 클릭</li>
+                  <li><b>기본 꼬리말</b>도 미리 저장해두면 생성 글 첫 댓글에 자동 적용</li>
+                </ol>
+                <button class="link-btn" data-view="analyze">→ 분석 시작하기</button>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="gnum">4</div>
+              <div class="gbody">
+                <h3>검색 → 분석 → 생성 → 발행</h3>
+                <ol>
+                  <li>키워드로 <b>검색</b> → 잘 터진 글의 본문·조회수·좋아요·댓글 수집</li>
+                  <li>글마다 <b>🔍 왜 터졌나 분석</b> (심리·구조·유형)</li>
+                  <li><b>✍️ 이 프레임으로 스튜디오에서 생성</b> → 내 내용으로 새 글 생성</li>
+                  <li><b>✏️ 제작</b> 스튜디오에서 <b>지금 발행</b> 또는 <b>업로드 예약</b></li>
+                </ol>
+                <button class="link-btn" data-view="craft">→ 제작 스튜디오 열기</button>
+              </div>
+            </div>
+
+            <p class="guide-foot">준비되면 이 가이드는 왼쪽 <b>🚀 시작 가이드</b>에서 언제든 다시 볼 수 있어요.</p>
+          </div>
+        </section>
+
+        <!-- ===== 제작(스튜디오) ===== -->
+        <section id="view-craft" class="view">
+          <div class="studio">
+            <div class="studio-form">
+              <div class="ai-intro">
+                <div class="ai-name">🤖 스레드 생성 AI</div>
+                <h2>스레드에 어떤 내용을 담을건가요?</h2>
+                <p class="sub">분석한 프레임을 적용하거나, 내용만 입력해도 됩니다.</p>
+              </div>
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span>스레드에 담을 내용 <b class="req">필수</b></span>
+                  <span id="craftFrameTag" class="frame-tag" hidden></span>
+                </div>
+                <textarea id="craftContent" rows="4" placeholder="스레드에 담을 내용을 입력해주세요."></textarea>
+                <div class="brand-select">
+                  <span class="bs-label">브랜드 정체성</span>
+                  <span id="craftBrand" class="bs-value">설정에서 페르소나를 입력하세요</span>
+                  <button id="brandEditBtn" class="mini-edit" type="button">✏️ 수정</button>
+                </div>
+                <div id="brandEditBox" class="brand-edit" hidden>
+                  <textarea id="brandEditText" rows="3" placeholder="브랜드 정체성(페르소나)을 입력하세요"></textarea>
+                  <button id="brandEditSave" class="primary-btn small" type="button">저장</button>
+                </div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="craftMulti" />
+                  <span><b>멀티 스레드 모드</b><i>댓글에 이어서 콘텐츠를 나열하는 형식을 사용합니다.</i></span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="craftWeb" />
+                  <span><b>웹에서 최신 정보 검색하기</b><i>최신 사례를 자동으로 모아 반영합니다 · 시간이 더 걸려요.</i></span>
+                </label>
+                <button id="craftGenBtn" class="primary-btn wide">생성하기</button>
+                <div id="craftGenNote" class="gen-note"></div>
+              </div>
+            </div>
+
+            <div class="studio-preview">
+              <div class="thread-card">
+                <span class="seq-badge">1</span>
+                <div class="thread-head">
+                  <span class="avatar">🧑</span>
+                  <div><b id="craftHandle">내 스레드</b><i>원글</i></div>
+                </div>
+                <div id="craftPost" class="thread-body" contenteditable="true" data-ph="여기에 생성된 스레드 본문이 표시됩니다. 직접 수정도 가능해요."></div>
+                <span class="char-count"></span>
+              </div>
+
+              <div id="craftThreadExtra" class="thread-extra"></div>
+
+              <button id="addReplyBtn" class="add-reply">＋ 꼬리말(다음 댓글) 추가</button>
+              <div id="craftFooterCard" class="thread-card foot" hidden>
+                <span class="seq-badge" id="craftFooterSeq">2</span>
+                <div class="foot-lbl">꼬리말 · 공정위 문구/링크</div>
+                <div id="craftFooter" class="thread-body" contenteditable="true" data-ph="꼬리말을 입력하세요"></div>
+                <span class="char-count"></span>
+              </div>
+              <p class="seq-hint">앞의 큰 숫자는 <b>몇 번째로 올라갈지</b> 표시일 뿐, 실제 발행 글에는 포함되지 않아요.</p>
+
+              <div class="studio-actions">
+                <button id="copyPostBtn" class="ghost-btn">📋 본문 복사</button>
+                <button id="draftSaveBtn" class="ghost-btn">💾 임시저장</button>
+                <button id="draftLoadBtn" class="ghost-btn">📂 불러오기</button>
+                <button id="publishNowBtn" class="primary-btn">🚀 지금 발행</button>
+                <button id="scheduleToggle" class="ghost-btn">🕒 예약 발행</button>
+              </div>
+              <div id="scheduleInline" class="schedule-inline" hidden>
+                <input type="datetime-local" id="scheduleWhen" />
+                <button id="scheduleSave" class="primary-btn small">이 시각에 예약 등록</button>
+              </div>
+              <div id="craftNote" class="gen-note"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 분석 (키워드) ===== -->
+        <section id="view-analyze" class="view">
+          <div class="analyze-intro">🧭 스레드가 처음이어도 괜찮아요. <b>①②③④ 순서대로</b> 누르기만 하면 잘 터진 글을 모아 분석해드려요.
+            <div class="intro-tip">✍️ 이미 쓰고 싶은 주제가 명확하다면? ①②는 건너뛰고 <b>③에서 키워드를 바로 입력</b>해 검색하거나, <b>‘✏️ 제작’ 탭</b>에서 곧바로 글을 써도 돼요.</div>
+          </div>
+
+          <div class="steps">
+            <!-- STEP 1: 카테고리 -->
+            <div class="step">
+              <div class="step-head"><span class="step-no">1</span><b>관심 카테고리 고르기</b><span class="opt-badge">선택</span></div>
+              <div class="step-sub">뭘 써야 할지 모르겠으면 여기서 시작! 관심 분야를 누르거나 🎲를 누르면, 아래 <b>③</b>에 키워드가 떠요.</div>
+              <div id="catChips" class="cat-chips"></div>
+              <button id="randomKwBtn" class="ghost-btn">🎲 랜덤으로 키워드 받기</button>
+              <span id="starterStatus" class="saved-hint"></span>
+            </div>
+
+            <!-- STEP 2: 내 소개 -->
+            <div class="step">
+              <div class="step-head"><span class="step-no">2</span><b>내 소개</b><span class="opt-badge">선택</span></div>
+              <div class="step-sub">어떤 주제를 주로 다루는지, 어떤 컨셉인지 적어주세요. 적으면 더 딱 맞는 키워드를 추천해줘요. <b>비워둬도 됩니다.</b> (한 번 적으면 저장돼요)</div>
+              <textarea id="persona" rows="3" placeholder="예) 30대 직장인에게 자기계발·생산성 팁을 나눠요. 미라클모닝·사이드프로젝트·재테크가 주 컨셉."></textarea>
+              <div class="persona-actions">
+                <button id="recommendBtn" class="ghost-btn">✨ 내 소개로 키워드 추천</button>
+                <span id="personaSaved" class="saved-hint"></span>
+              </div>
+              <div class="footer-row">
+                <label for="footer">기본 꼬리말 <span class="muted-inline">(선택 · 스레드는 꼬리말이 생명! 생성 글 첫 댓글용으로 저장)</span></label>
+                <input id="footer" type="text" placeholder="예) 매일 인증은 이 글 밑에 답니다 👇 · 팔로우하면 더 자주 만나요" />
+                <span id="footerSaved" class="saved-hint"></span>
+              </div>
+            </div>
+
+            <!-- STEP 3: 추천 키워드 -->
+            <div class="step">
+              <div class="step-head"><span class="step-no">3</span><b>키워드 고르기</b></div>
+              <div class="step-sub">키워드 <b>하나</b>를 클릭하면 아래 ④ 검색어에 자동으로 들어가요. 다른 키워드를 누르면 그걸로 바뀝니다.</div>
+              <div id="keywordChips" class="chips"><div class="empty-hint">👆 ①에서 카테고리나 🎲 랜덤을 누르면 여기에 키워드가 떠요. (또는 ④에 직접 입력해도 돼요)</div></div>
+            </div>
+
+            <!-- STEP 4: 검색 -->
+            <div class="step">
+              <div class="step-head"><span class="step-no">4</span><b>검색해서 분석 시작</b></div>
+              <div class="step-sub">키워드를 고르거나 직접 입력한 뒤 <b>검색</b>을 누르면, 그 키워드로 잘 터진 글을 모아 보여줘요.</div>
+              <div class="row">
+                <input id="keyword" type="text" placeholder="검색할 키워드 (③에서 클릭하면 자동 입력)" />
+                <button id="searchBtn" class="primary-btn">🔍 검색·분석 시작</button>
+              </div>
+              <details class="adv">
+                <summary>⚙️ 고급 설정 (선택)</summary>
+                <div class="adv-body">
+                  <label>최소 조회수 <input id="minViews" type="number" min="0" step="100" value="0" /></label>
+                  <label>최대 글 수 <input id="maxPosts" type="number" min="1" max="30" value="5" /></label>
+                </div>
+              </details>
+              <div id="status" class="status"></div>
+            </div>
+          </div>
+
+          <section id="results"></section>
+        </section>
+
+        <!-- ===== 주제 추천 ===== -->
+        <section id="view-topics" class="view">
+          <div class="topics-wrap">
+            <div class="topics-head">
+              <div>
+                <h2 class="view-title">💡 주제 추천 — 뭘 쓸지 막막할 때, 글감을 받아가는 곳</h2>
+                <div class="brand-line">브랜드 정체성 · <span id="topicsBrand">페르소나 미설정</span></div>
+              </div>
+            </div>
+
+            <div class="topics-explain">
+              <b>이 페이지는 이런 곳이에요.</b> 검색·분석 없이도, AI가 <b>내 브랜드(페르소나)에 맞는 “잘 터질 글 주제”</b>를 바로 제안해줘요.
+              <div class="te-row">📊 <b>분석 탭</b> = 남이 잘 쓴 글을 찾아 분석 &nbsp;/&nbsp; 💡 <b>여기</b> = 내가 뭘 쓸지 아이디어가 필요할 때</div>
+              <div class="te-row">① <b>AI에게 주제 추천 받기</b> → ② 마음에 드는 주제의 <b>‘이 주제로 콘텐츠 만들기’</b> → ③ 제작 스튜디오에서 바로 글 생성</div>
+            </div>
+            <div class="topics-bar">
+              <div class="topics-count">추천된 주제 <b id="topicsCount">0</b></div>
+              <div class="topics-actions">
+                <button id="topicsGenBtn" class="primary-btn small">✨ AI에게 주제 추천 받기</button>
+                <button id="topicsAddBtn" class="ghost-btn">＋ 직접 추가</button>
+              </div>
+            </div>
+            <div id="topicsStatus" class="status"></div>
+            <div id="topicsList" class="topics-list"></div>
+          </div>
+        </section>
+
+        <!-- ===== 캘린더 (예약) ===== -->
+        <section id="view-calendar" class="view">
+          <div class="view-pad">
+            <h2 class="view-title">🗓️ 예약 발행</h2>
+            <p class="view-desc">등록한 예약은 <b>앱(서버)이 켜져 있는 동안</b> 예약 시각에 발행됩니다. PC가 꺼져도 실행하려면 클라우드 배포(2단계)가 필요합니다.</p>
+            <div id="scheduleList" class="schedule-list"></div>
+          </div>
+        </section>
+
+        <!-- ===== SNS 계정 연동 ===== -->
+        <section id="view-account" class="view">
+          <div class="view-pad">
+            <h2 class="view-title">🔗 스레드 계정 연동</h2>
+            <p class="view-desc"><b>내 스레드 계정</b>을 연결하면, 여기서 만든 글이 <b>내 계정</b>으로 발행돼요. 연결 버튼을 누르면 스레드 공식 로그인/동의 화면으로 이동하고, 끝나면 자동으로 돌아옵니다. (아이디·비밀번호는 스레드에서만 입력하고, 이 사이트는 저장하지 않아요.)</p>
+            <div id="accountBox" class="account-box">확인 중…</div>
+            <div class="account-actions">
+              <a id="oauthConnect" class="primary-btn" href="/auth/threads">🔗 내 스레드 계정 연결하기</a>
+              <button id="oauthDisconnect" class="ghost-btn" hidden>연동 해제</button>
+            </div>
+            <div id="oauthNote" class="account-status"></div>
+
+            <!-- 관리자(로컬) 전용: 공용 크롤러용 로그인 세션. 배포 사이트 일반 사용자에겐 숨김. -->
+            <details id="ownerLoginWrap" class="owner-login" hidden>
+              <summary>관리자용: 로컬 크롤러 세션 저장 (검색용)</summary>
+              <p class="view-desc" style="margin-top:8px">검색(잘 터진 글 분석)은 서버의 공용 스레드 세션을 사용합니다. 이 버튼은 <b>이 PC(소유자)</b>에서 한 번만 로그인 창(Edge)을 열어 그 세션을 저장하는 용도예요.</p>
+              <div class="account-actions">
+                <button id="loginBtn" class="ghost-btn">🖥️ 로컬 로그인 세션 저장 / 변경</button>
+                <button id="logoutBtn" class="ghost-btn" hidden>로컬 세션 해제</button>
+              </div>
+            </details>
+            <div id="accountStatus" class="account-status"></div>
+          </div>
+        </section>
+
+        <!-- ===== 설정 ===== -->
+        <section id="view-settings" class="view">
+          <div class="view-pad">
+            <h2 class="view-title">⚙️ 설정</h2>
+            <div class="setting-block">
+              <label>Anthropic API 키 <span class="muted-inline">(키워드 추천·분석·생성에 필요 · 이 브라우저에만 저장, 서버 미저장)</span></label>
+              <div class="key-row">
+                <input id="apiKey" type="password" placeholder="sk-ant-..." />
+                <button id="keySave" class="primary-btn small">저장</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <label>Claude AI (크레딧) 사용</label>
+              <div class="ai-toggle-row">
+                <span id="aiToggleState" class="badge">확인 중…</span>
+                <button id="aiToggleBtn" class="ghost-btn">전환</button>
+                <span class="muted-inline">끄면 추천·분석·생성이 API를 호출하지 않아 크레딧이 소모되지 않습니다. 외부 공개(링크) 시 유용.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 실시간 미리보기(크롤링/로그인/발행) -->
+      <aside id="previewRail" class="preview">
+        <div class="preview-head">
+          <span>실시간 미리보기</span>
+          <span style="display:flex;gap:8px;align-items:center">
+            <button id="previewExpand" class="mini-edit" type="button">⤢ 크게</button>
+            <span id="previewState" class="dot off"></span>
+          </span>
+        </div>
+        <div class="preview-body">
+          <img id="previewImg" alt="" />
+          <div id="previewIdle" class="preview-idle">작업을 시작하면<br />브라우저 화면이 여기에 표시됩니다.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

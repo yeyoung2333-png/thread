@@ -1,0 +1,15 @@
+node_modules/
+session.json
+config.json
+schedule.json
+data.json
+data.json.tmp
+*.log
+*.out
+*.err
+ngrok.*
+tunnel.*
+server_run.*
+scratch_*.json
+diag/
+scratchpad/
