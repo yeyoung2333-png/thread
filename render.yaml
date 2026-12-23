@@ -1,26 +1,24 @@
-# Render 블루프린트 (https://render.com) — Docker + 영구 디스크로 항시 실행.
+# Render 블루프린트 (https://render.com) — 무료 티어로 먼저 배포.
 # 대시보드 New → Blueprint → 이 저장소 선택하면 자동 구성됨.
+# 무료 티어: 디스크 불가 + 15분 미사용 시 슬립(다음 접속 때 ~30초 깨어남). 결제 불필요.
+# 나중에 항시실행(슬립없음)+영구저장 원하면 plan을 starter로 올리고 disk 블록 추가.
 services:
   - type: web
     name: threads-studio
     runtime: docker
-    plan: starter            # 항시 실행(슬립 없음). 무료 플랜은 슬립됨 → starter 이상 권장
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/status
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATA_PATH
-        value: /data/data.json
+        value: /tmp/data.json      # 무료 티어: 임시 저장(재시작 시 초기화). 소유자 발행엔 영향 없음
       - key: SESSION_SECRET
-        generateValue: true   # 랜덤 자동 생성
+        generateValue: true        # 랜덤 자동 생성
       - key: THREADS_APP_ID
-        sync: false           # 대시보드에서 직접 입력(비밀)
+        sync: false                # 대시보드에서 입력
       - key: THREADS_APP_SECRET
-        sync: false
+        sync: false                # 대시보드에서 입력(비밀)
       - key: THREADS_REDIRECT_URI
-        sync: false           # 예: https://threads-studio.onrender.com/auth/threads/callback
-    disk:
-      name: data
-      mountPath: /data        # 사용자 토큰/예약 영구 저장
-      sizeGB: 1
+        sync: false                # 배포 후 실제 주소로: https://<도메인>/auth/threads/callback

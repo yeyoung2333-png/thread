@@ -13,3 +13,5 @@ server_run.*
 scratch_*.json
 diag/
 scratchpad/
+current-url.txt
+*.zip

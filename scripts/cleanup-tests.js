@@ -7,7 +7,7 @@ const HANDLE = '@yeyoung.long';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 이 문자열 중 하나라도 글에 있으면 '테스트 글'로 간주해 삭제. (전부 대괄호 테스트 태그)
-const MARKERS = ['DELETEME', '[진실', '[3분석', '[반복', '[DBG', '[반영속도', '[마무리확인', '[댓글진단', '[연결스레드검증', '[꼬리말검증', '[자동발행', '[클릭관찰', '[자동체인검증', '[진단]'];
+const MARKERS = ['DELETEME', '[진실', '[3분석', '[반복', '[DBG', '[반영속도', '[마무리확인', '[댓글진단', '[연결스레드검증', '[꼬리말검증', '[자동발행', '[클릭관찰', '[자동체인검증', '[진단]', '[검증', '862178'];
 const isTest = (txt) => MARKERS.some((m) => txt.includes(m));
 
 async function openPostMenuAndDelete(p) {

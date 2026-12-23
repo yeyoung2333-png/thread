@@ -20,7 +20,13 @@ function creds() {
     sessionSecret: process.env.SESSION_SECRET || c.sessionSecret || 'dev-secret-change-me',
   };
 }
-function isConfigured() { const k = creds(); return !!(k.clientId && k.clientSecret && k.redirectUri); }
+function isConfigured() {
+  // 오너 단독 사용 모드: 설정값(oauthDisabled) 또는 환경변수(OAUTH_DISABLED)로 OAuth UI/흐름을 잠시 끔.
+  // (자격증명은 보존 — 나중에 멀티유저 배포 때 이 플래그만 끄면 바로 켜짐)
+  if (process.env.OAUTH_DISABLED === '1' || cfg().oauthDisabled) return false;
+  const k = creds();
+  return !!(k.clientId && k.clientSecret && k.redirectUri);
+}
 
 // ---- 쿠키 헬퍼 (외부 의존성 없이) ----
 function parseCookies(req) {
