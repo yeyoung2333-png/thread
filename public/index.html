@@ -4,424 +4,221 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Threads 스튜디오</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- 공개 사이트에서는 안내만 보여주고, 내 PC(localhost)에서는 전체 메뉴를 보여준다. -->
-  <script>
-    if (!['localhost', '127.0.0.1'].includes(location.hostname)) document.documentElement.classList.add('guide-only');
-  </script>
+  <link rel="stylesheet" href="studio.css" />
 </head>
 <body>
-<div class="app">
-  <!-- 사이드바 -->
-  <aside class="sidebar">
-    <div class="logo">🧵 Threads<span>스튜디오</span></div>
-    <button class="new-btn" data-view="craft">＋ 콘텐츠 생성하기</button>
-    <nav class="nav">
-      <a class="nav-item active" data-view="guide">🚀 시작 가이드</a>
-      <a class="nav-item" data-view="analyze">📊 분석 (키워드)</a>
-      <a class="nav-item" data-view="craft">✏️ 제작</a>
-      <a class="nav-item" data-view="topics">💡 주제 추천</a>
-      <a class="nav-item" data-view="calendar">🗓️ 캘린더 (예약)</a>
-      <a class="nav-item" data-view="account">🔗 SNS 계정 연동</a>
-      <a class="nav-item" data-view="settings">⚙️ 설정</a>
-    </nav>
-  </aside>
+<header class="side">
+  <div class="logo">🧵 Threads<span>스튜디오</span></div>
+  <nav class="nav" aria-label="메뉴">
+    <a href="#guide">🚀 시작 안내</a>
+    <a href="#persona"><b>1</b>내 페르소나</a>
+    <a href="#viral"><b>2</b>터진 글 분석</a>
+    <a href="#craft"><b>3</b>글 만들기</a>
+    <a href="#schedule"><b>4</b>예약 발행</a>
+  </nav>
+  <a id="ownerLink" class="owner" href="owner.html" hidden>관리자용 예전 화면</a>
+</header>
 
-  <div class="main">
-    <!-- 상단바 -->
-    <header class="topbar">
-      <div class="brand-chip">
-        브랜드 정체성 · <span id="brandReadout">페르소나 미설정</span>
-      </div>
-      <div class="topbar-right">
-        <span id="aiState" class="badge" hidden>AI</span>
-        <span id="keyState" class="badge">키 확인 중…</span>
-        <span id="loginState" class="badge">세션 확인 중…</span>
-      </div>
-    </header>
+<main>
+  <!-- ===== 시작 안내 ===== -->
+  <section id="v-guide" class="view">
+    <h1>터진 글의 구조를, 내 이야기로</h1>
+    <p class="lead">내 페르소나를 넣고, 잘 터진 글이 왜 터졌는지 분석해서, 내 이야기로 새 글을 쓰고 예약까지 해요. 글은 <b>Claude</b>가 쓰고 발행은 <b>Buffer</b>가 해요. API 키는 필요 없어요.</p>
 
-    <div class="content">
-      <div class="views">
-
-        <!-- ===== 시작 가이드 (수강생 안내 + 주의사항) ===== -->
-        <section id="view-guide" class="view active">
-          <div class="guide">
-            <div class="guide-hero">
-              <h1>🧵 스레드 자동 예약 시작 안내</h1>
-              <p><b>Claude</b>가 글을 쓰고, <b>Buffer</b>가 정한 시간에 내 스레드에 올려줘요. 결제 카드 없이 무료 계정으로 시작할 수 있어요.</p>
-            </div>
-
-            <div class="notice warn">
-              <h2>⚠️ 주의사항</h2>
-              <ul>
-                <li>예약한 글은 <b>모두에게 공개</b>돼요. 예약 전에 내용, 계정 이름, 날짜와 시간을 꼭 확인하세요.</li>
-                <li>비밀번호나 인증번호를 Claude 대화창에 넣지 마세요.</li>
-                <li>해보지 않은 경험이나 벌지 않은 수익을 쓰지 마세요.</li>
-                <li>협찬이나 제휴 링크가 있으면 글 첫머리에 광고라고 밝히세요.</li>
-                <li>다른 사람의 글은 구조만 참고하고 문장은 베끼지 마세요.</li>
-                <li>로그인이 계속 실패하면 반복하지 마세요. 계정이 잠시 잠길 수 있어요.</li>
-              </ul>
-            </div>
-
-            <div class="notice">
-              <b>준비물</b> · 컴퓨터의 크롬 / 인스타그램과 연결된 <b>공개</b> 스레드 계정 / Claude 계정 / 강사에게 받은 <code>threads-studio.skill</code> 파일
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">1</div>
-              <div class="gbody">
-                <h3>스레드에 먼저 로그인하기</h3>
-                <ol>
-                  <li>크롬에서 <a href="https://www.threads.com" target="_blank" rel="noopener">threads.com</a>에 로그인하세요.</li>
-                  <li>프로필을 눌러 <b>글을 올릴 계정이 맞는지</b> 확인하세요. 지금 로그인된 계정이 연결돼요.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">2</div>
-              <div class="gbody">
-                <h3>Buffer에 스레드 연결하기</h3>
-                <ol>
-                  <li>같은 크롬에서 <a href="https://buffer.com" target="_blank" rel="noopener">buffer.com</a>에 무료로 가입하세요. 영어 설문은 <b>Skip</b>으로 넘기면 돼요.</li>
-                  <li><a href="https://publish.buffer.com/channels/connect" target="_blank" rel="noopener">채널 연결 화면</a>에서 <b>Threads</b>를 누르세요.</li>
-                  <li>내 계정 이름을 확인하고 <b>계정으로 계속</b>을 누르세요. Buffer가 글 올리기, 답글 관리, 통계 보기, 글 삭제 권한을 받아요. 필요 없는 권한은 <b>액세스 권한 수정</b>에서 뺄 수 있어요.</li>
-                  <li>마지막으로 <b>Finish Connection</b>까지 눌러야 연결이 끝나요.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">3</div>
-              <div class="gbody">
-                <h3>Claude에 Buffer 연결하기</h3>
-                <ol>
-                  <li><a href="https://claude.ai/plugins" target="_blank" rel="noopener">Claude 플러그인 화면</a>에서 <b>Buffer</b>를 검색하세요.</li>
-                  <li>연결을 누르고, 2단계에서 만든 Buffer 계정으로 로그인한 뒤 허용하세요.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">4</div>
-              <div class="gbody">
-                <h3>글쓰기 스킬 넣기</h3>
-                <ol>
-                  <li>Claude 설정의 <b>Capabilities(기능)</b>에서 <b>Code execution and file creation</b>을 켜세요.</li>
-                  <li><a href="https://claude.ai/plugins" target="_blank" rel="noopener">Claude 플러그인 화면</a>에서 <b>Add → Upload plugin</b>을 누르고 <code>threads-studio.skill</code> 파일을 올리세요. 메뉴가 <b>Customize → Skills → Upload skill</b>로 보일 수도 있어요.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">5</div>
-              <div class="gbody">
-                <h3>내 페르소나 만들기</h3>
-                <p class="gtext">칸을 채우면 Claude에 붙여넣을 소개가 만들어져요. 입력한 내용은 <b>이 브라우저에만</b> 저장되고 다른 사람에게 보이지 않아요.</p>
-                <div class="pform" id="pform">
-                  <label for="pfWho">나는 어떤 사람인가요? <i>필수</i></label>
-                  <input id="pfWho" type="text" placeholder="예) 동네 카페를 운영하는 3년 차 사장" />
-                  <label for="pfReader">누가 읽었으면 하나요? <i>필수</i></label>
-                  <input id="pfReader" type="text" placeholder="예) 카페 창업을 고민하는 30~40대" />
-                  <label for="pfTopic">주로 어떤 이야기를 하나요? <i>필수</i></label>
-                  <input id="pfTopic" type="text" placeholder="예) 가게 운영 이야기, 메뉴 개발, 단골 만드는 법" />
-                  <label for="pfTone">말투</label>
-                  <select id="pfTone">
-                    <option>친구에게 말하듯 친근한 반말</option>
-                    <option>부드러운 존댓말</option>
-                    <option>짧고 단호한 말투</option>
-                    <option>유머 있는 말투</option>
-                  </select>
-                  <label for="pfFacts">글에 써도 되는 내 실제 경험</label>
-                  <textarea id="pfFacts" rows="3" placeholder="예) 처음 6개월은 손님이 거의 없었음. 디카페인을 넣고 오후 손님이 늘었음"></textarea>
-                  <label for="pfFooter">글 끝에 붙일 꼬리말</label>
-                  <input id="pfFooter" type="text" placeholder="예) 카페 운영 이야기가 궁금하면 팔로우해줘" />
-                  <label for="pfAvoid">쓰고 싶지 않은 말이나 주제</label>
-                  <input id="pfAvoid" type="text" placeholder="예) 정치 이야기, 과장된 표현" />
-                </div>
-                <div class="pout">
-                  <div class="pout-head"><b>완성된 내 소개</b><button type="button" id="pfCopy" class="primary-btn small">복사하기</button></div>
-                  <textarea id="pfOut" rows="9" readonly aria-label="완성된 내 소개"></textarea>
-                  <div id="pfNote" class="pnote" aria-live="polite"></div>
-                </div>
-                <p class="gtext">Claude에서 새 대화를 열 때마다 <b>맨 처음에 붙여넣으세요.</b> 비밀번호나 전화번호 같은 개인정보는 적지 마세요.</p>
-              </div>
-            </div>
-
-            <div class="guide-step">
-              <div class="gnum">6</div>
-              <div class="gbody">
-                <h3>첫 글 예약하기</h3>
-                <p class="gtext">Claude에서 <b>새 대화</b>를 열고 <b>5단계에서 복사한 내 소개</b>를 먼저 넣으세요. 그다음 아래 문장을 차례로 넣으세요.</p>
-                <div class="prompt"><span>내 Buffer 채널 보여줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <div class="prompt"><span>내 소개에 맞는 스레드 글감 5개 추천해줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <div class="prompt"><span>1번 글감으로 스레드 글 3개 써줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <div class="prompt"><span>1번 글을 원글 1개와 꼬리글 2개로 이어지게 바꿔줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <div class="prompt"><span>1번 글을 내일 아침 8시에 예약해줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <p class="gtext">글은 2~3분 늦게 올라올 수 있어요. 바로 안 보여도 다시 올리지 마세요. 취소하려면 예약 시간 전에 <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>에서 지우세요.</p>
-              </div>
-            </div>
-
-            <div class="notice">
-              <b>무료 플랜 한도</b>
-              <ul>
-                <li>예약은 채널당 한 번에 10개까지 걸어둘 수 있고, 글이 올라가면 다시 채울 수 있어요.</li>
-                <li>이어지는 글(원글+꼬리글)은 한 번에 1개만 예약할 수 있어요. 나머지는 초안으로 저장해두고, 앞 글이 올라간 뒤 "다음 글 예약해줘"라고 하세요.</li>
-                <li>Claude는 계정마다 사용량 한도가 있어요. 다 쓰면 잠시 기다려야 해요.</li>
-              </ul>
-            </div>
-
-            <div class="notice">
-              <b>막힐 때</b>
-              <ul>
-                <li>스레드 로그인 화면이 반복되면 평소 스레드를 쓰던 크롬에서 다시 하세요.</li>
-                <li>Claude에 채널이 안 나오면 <b>Finish Connection</b>을 눌렀는지 확인하고 새 대화를 여세요.</li>
-                <li>다른 계정이 연결됐다면 스레드에서 맞는 계정으로 다시 로그인하고 2단계를 다시 하세요.</li>
-                <li>예약이 안 되면 Claude가 쓴 글을 복사해 스레드 앱에서 직접 올리세요.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===== 제작(스튜디오) ===== -->
-        <section id="view-craft" class="view">
-          <div class="studio">
-            <div class="studio-form">
-              <div class="ai-intro">
-                <div class="ai-name">🤖 스레드 생성 AI</div>
-                <h2>스레드에 어떤 내용을 담을건가요?</h2>
-                <p class="sub">분석한 프레임을 적용하거나, 내용만 입력해도 됩니다.</p>
-              </div>
-              <div class="form-card">
-                <div class="form-card-head">
-                  <span>스레드에 담을 내용 <b class="req">필수</b></span>
-                  <span id="craftFrameTag" class="frame-tag" hidden></span>
-                </div>
-                <textarea id="craftContent" rows="4" placeholder="스레드에 담을 내용을 입력해주세요."></textarea>
-                <div class="brand-select">
-                  <span class="bs-label">브랜드 정체성</span>
-                  <span id="craftBrand" class="bs-value">설정에서 페르소나를 입력하세요</span>
-                  <button id="brandEditBtn" class="mini-edit" type="button">✏️ 수정</button>
-                </div>
-                <div id="brandEditBox" class="brand-edit" hidden>
-                  <textarea id="brandEditText" rows="3" placeholder="브랜드 정체성(페르소나)을 입력하세요"></textarea>
-                  <button id="brandEditSave" class="primary-btn small" type="button">저장</button>
-                </div>
-                <label class="toggle-row">
-                  <input type="checkbox" id="craftMulti" />
-                  <span><b>멀티 스레드 모드</b><i>댓글에 이어서 콘텐츠를 나열하는 형식을 사용합니다.</i></span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="craftWeb" />
-                  <span><b>웹에서 최신 정보 검색하기</b><i>최신 사례를 자동으로 모아 반영합니다 · 시간이 더 걸려요.</i></span>
-                </label>
-                <button id="craftGenBtn" class="primary-btn wide">생성하기</button>
-                <div id="craftGenNote" class="gen-note"></div>
-              </div>
-            </div>
-
-            <div class="studio-preview">
-              <div class="thread-card">
-                <span class="seq-badge">1</span>
-                <div class="thread-head">
-                  <span class="avatar">🧑</span>
-                  <div><b id="craftHandle">내 스레드</b><i>원글</i></div>
-                </div>
-                <div id="craftPost" class="thread-body" contenteditable="true" data-ph="여기에 생성된 스레드 본문이 표시됩니다. 직접 수정도 가능해요."></div>
-                <span class="char-count"></span>
-              </div>
-
-              <div id="craftThreadExtra" class="thread-extra"></div>
-
-              <button id="addReplyBtn" class="add-reply">＋ 꼬리말(다음 댓글) 추가</button>
-              <div id="craftFooterCard" class="thread-card foot" hidden>
-                <span class="seq-badge" id="craftFooterSeq">2</span>
-                <div class="foot-lbl">꼬리말 · 공정위 문구/링크</div>
-                <div id="craftFooter" class="thread-body" contenteditable="true" data-ph="꼬리말을 입력하세요"></div>
-                <span class="char-count"></span>
-              </div>
-              <p class="seq-hint">앞의 큰 숫자는 <b>몇 번째로 올라갈지</b> 표시일 뿐, 실제 발행 글에는 포함되지 않아요.</p>
-
-              <div class="studio-actions">
-                <button id="copyPostBtn" class="ghost-btn">📋 본문 복사</button>
-                <button id="draftSaveBtn" class="ghost-btn">💾 임시저장</button>
-                <button id="draftLoadBtn" class="ghost-btn">📂 불러오기</button>
-                <button id="publishNowBtn" class="primary-btn">🚀 지금 발행</button>
-                <button id="scheduleToggle" class="ghost-btn">🕒 예약 발행</button>
-              </div>
-              <div id="scheduleInline" class="schedule-inline" hidden>
-                <input type="datetime-local" id="scheduleWhen" />
-                <button id="scheduleSave" class="primary-btn small">이 시각에 예약 등록</button>
-              </div>
-              <div id="craftNote" class="gen-note"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===== 분석 (키워드) ===== -->
-        <section id="view-analyze" class="view">
-          <div class="analyze-intro">🧭 스레드가 처음이어도 괜찮아요. <b>①②③④ 순서대로</b> 누르기만 하면 잘 터진 글을 모아 분석해드려요.
-            <div class="intro-tip">✍️ 이미 쓰고 싶은 주제가 명확하다면? ①②는 건너뛰고 <b>③에서 키워드를 바로 입력</b>해 검색하거나, <b>‘✏️ 제작’ 탭</b>에서 곧바로 글을 써도 돼요.</div>
-          </div>
-
-          <div class="steps">
-            <!-- STEP 1: 카테고리 -->
-            <div class="step">
-              <div class="step-head"><span class="step-no">1</span><b>관심 카테고리 고르기</b><span class="opt-badge">선택</span></div>
-              <div class="step-sub">뭘 써야 할지 모르겠으면 여기서 시작! 관심 분야를 누르거나 🎲를 누르면, 아래 <b>③</b>에 키워드가 떠요.</div>
-              <div id="catChips" class="cat-chips"></div>
-              <button id="randomKwBtn" class="ghost-btn">🎲 랜덤으로 키워드 받기</button>
-              <span id="starterStatus" class="saved-hint"></span>
-            </div>
-
-            <!-- STEP 2: 내 소개 -->
-            <div class="step">
-              <div class="step-head"><span class="step-no">2</span><b>내 소개</b><span class="opt-badge">선택</span></div>
-              <div class="step-sub">어떤 주제를 주로 다루는지, 어떤 컨셉인지 적어주세요. 적으면 더 딱 맞는 키워드를 추천해줘요. <b>비워둬도 됩니다.</b> (한 번 적으면 저장돼요)</div>
-              <textarea id="persona" rows="3" placeholder="예) 30대 직장인에게 자기계발·생산성 팁을 나눠요. 미라클모닝·사이드프로젝트·재테크가 주 컨셉."></textarea>
-              <div class="persona-actions">
-                <button id="recommendBtn" class="ghost-btn">✨ 내 소개로 키워드 추천</button>
-                <span id="personaSaved" class="saved-hint"></span>
-              </div>
-              <div class="footer-row">
-                <label for="footer">기본 꼬리말 <span class="muted-inline">(선택 · 스레드는 꼬리말이 생명! 생성 글 첫 댓글용으로 저장)</span></label>
-                <input id="footer" type="text" placeholder="예) 매일 인증은 이 글 밑에 답니다 👇 · 팔로우하면 더 자주 만나요" />
-                <span id="footerSaved" class="saved-hint"></span>
-              </div>
-            </div>
-
-            <!-- STEP 3: 추천 키워드 -->
-            <div class="step">
-              <div class="step-head"><span class="step-no">3</span><b>키워드 고르기</b></div>
-              <div class="step-sub">키워드 <b>하나</b>를 클릭하면 아래 ④ 검색어에 자동으로 들어가요. 다른 키워드를 누르면 그걸로 바뀝니다.</div>
-              <div id="keywordChips" class="chips"><div class="empty-hint">👆 ①에서 카테고리나 🎲 랜덤을 누르면 여기에 키워드가 떠요. (또는 ④에 직접 입력해도 돼요)</div></div>
-            </div>
-
-            <!-- STEP 4: 검색 -->
-            <div class="step">
-              <div class="step-head"><span class="step-no">4</span><b>검색해서 분석 시작</b></div>
-              <div class="step-sub">키워드를 고르거나 직접 입력한 뒤 <b>검색</b>을 누르면, 그 키워드로 잘 터진 글을 모아 보여줘요.</div>
-              <div class="row">
-                <input id="keyword" type="text" placeholder="검색할 키워드 (③에서 클릭하면 자동 입력)" />
-                <button id="searchBtn" class="primary-btn">🔍 검색·분석 시작</button>
-              </div>
-              <details class="adv">
-                <summary>⚙️ 고급 설정 (선택)</summary>
-                <div class="adv-body">
-                  <label>최소 조회수 <input id="minViews" type="number" min="0" step="100" value="0" /></label>
-                  <label>최대 글 수 <input id="maxPosts" type="number" min="1" max="30" value="5" /></label>
-                </div>
-              </details>
-              <div id="status" class="status"></div>
-            </div>
-          </div>
-
-          <section id="results"></section>
-        </section>
-
-        <!-- ===== 주제 추천 ===== -->
-        <section id="view-topics" class="view">
-          <div class="topics-wrap">
-            <div class="topics-head">
-              <div>
-                <h2 class="view-title">💡 주제 추천 — 뭘 쓸지 막막할 때, 글감을 받아가는 곳</h2>
-                <div class="brand-line">브랜드 정체성 · <span id="topicsBrand">페르소나 미설정</span></div>
-              </div>
-            </div>
-
-            <div class="topics-explain">
-              <b>이 페이지는 이런 곳이에요.</b> 검색·분석 없이도, AI가 <b>내 브랜드(페르소나)에 맞는 “잘 터질 글 주제”</b>를 바로 제안해줘요.
-              <div class="te-row">📊 <b>분석 탭</b> = 남이 잘 쓴 글을 찾아 분석 &nbsp;/&nbsp; 💡 <b>여기</b> = 내가 뭘 쓸지 아이디어가 필요할 때</div>
-              <div class="te-row">① <b>AI에게 주제 추천 받기</b> → ② 마음에 드는 주제의 <b>‘이 주제로 콘텐츠 만들기’</b> → ③ 제작 스튜디오에서 바로 글 생성</div>
-            </div>
-            <div class="topics-bar">
-              <div class="topics-count">추천된 주제 <b id="topicsCount">0</b></div>
-              <div class="topics-actions">
-                <button id="topicsGenBtn" class="primary-btn small">✨ AI에게 주제 추천 받기</button>
-                <button id="topicsAddBtn" class="ghost-btn">＋ 직접 추가</button>
-              </div>
-            </div>
-            <div id="topicsStatus" class="status"></div>
-            <div id="topicsList" class="topics-list"></div>
-          </div>
-        </section>
-
-        <!-- ===== 캘린더 (예약) ===== -->
-        <section id="view-calendar" class="view">
-          <div class="view-pad">
-            <h2 class="view-title">🗓️ 예약 발행</h2>
-            <p class="view-desc">등록한 예약은 <b>앱(서버)이 켜져 있는 동안</b> 예약 시각에 발행됩니다. PC가 꺼져도 실행하려면 클라우드 배포(2단계)가 필요합니다.</p>
-            <div id="scheduleList" class="schedule-list"></div>
-          </div>
-        </section>
-
-        <!-- ===== SNS 계정 연동 ===== -->
-        <section id="view-account" class="view">
-          <div class="view-pad">
-            <h2 class="view-title">🔗 스레드 계정 연동</h2>
-            <p class="view-desc"><b>내 스레드 계정</b>을 연결하면, 여기서 만든 글이 <b>내 계정</b>으로 발행돼요. 연결 버튼을 누르면 스레드 공식 로그인/동의 화면으로 이동하고, 끝나면 자동으로 돌아옵니다. (아이디·비밀번호는 스레드에서만 입력하고, 이 사이트는 저장하지 않아요.)</p>
-            <div id="accountBox" class="account-box">확인 중…</div>
-            <div class="account-actions">
-              <a id="oauthConnect" class="primary-btn" href="/auth/threads">🔗 내 스레드 계정 연결하기</a>
-              <button id="oauthDisconnect" class="ghost-btn" hidden>연동 해제</button>
-            </div>
-            <div id="oauthNote" class="account-status"></div>
-
-            <!-- 관리자(로컬) 전용: 공용 크롤러용 로그인 세션. 배포 사이트 일반 사용자에겐 숨김. -->
-            <details id="ownerLoginWrap" class="owner-login" hidden>
-              <summary>관리자용: 로컬 크롤러 세션 저장 (검색용)</summary>
-              <p class="view-desc" style="margin-top:8px">검색(잘 터진 글 분석)은 서버의 공용 스레드 세션을 사용합니다. 이 버튼은 <b>이 PC(소유자)</b>에서 한 번만 로그인 창(Edge)을 열어 그 세션을 저장하는 용도예요.</p>
-              <div class="account-actions">
-                <button id="loginBtn" class="ghost-btn">🖥️ 로컬 로그인 세션 저장 / 변경</button>
-                <button id="logoutBtn" class="ghost-btn" hidden>로컬 세션 해제</button>
-              </div>
-            </details>
-            <div id="accountStatus" class="account-status"></div>
-          </div>
-        </section>
-
-        <!-- ===== 설정 ===== -->
-        <section id="view-settings" class="view">
-          <div class="view-pad">
-            <h2 class="view-title">⚙️ 설정</h2>
-            <div class="setting-block">
-              <label>Anthropic API 키 <span class="muted-inline">(키워드 추천·분석·생성에 필요 · 이 브라우저에만 저장, 서버 미저장)</span></label>
-              <div class="key-row">
-                <input id="apiKey" type="password" placeholder="sk-ant-..." />
-                <button id="keySave" class="primary-btn small">저장</button>
-              </div>
-            </div>
-
-            <div class="setting-block">
-              <label>Claude AI (크레딧) 사용</label>
-              <div class="ai-toggle-row">
-                <span id="aiToggleState" class="badge">확인 중…</span>
-                <button id="aiToggleBtn" class="ghost-btn">전환</button>
-                <span class="muted-inline">끄면 추천·분석·생성이 API를 호출하지 않아 크레딧이 소모되지 않습니다. 외부 공개(링크) 시 유용.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- 실시간 미리보기(크롤링/로그인/발행) -->
-      <aside id="previewRail" class="preview">
-        <div class="preview-head">
-          <span>실시간 미리보기</span>
-          <span style="display:flex;gap:8px;align-items:center">
-            <button id="previewExpand" class="mini-edit" type="button">⤢ 크게</button>
-            <span id="previewState" class="dot off"></span>
-          </span>
-        </div>
-        <div class="preview-body">
-          <img id="previewImg" alt="" />
-          <div id="previewIdle" class="preview-idle">작업을 시작하면<br />브라우저 화면이 여기에 표시됩니다.</div>
-        </div>
-      </aside>
+    <div class="flow">
+      <a href="#persona"><b>1</b>내 페르소나 넣기</a>
+      <a href="#viral"><b>2</b>터진 글 모아 분석</a>
+      <a href="#craft"><b>3</b>내 글로 만들고 꼬리말 붙이기</a>
+      <a href="#schedule"><b>4</b>예약 발행</a>
     </div>
-  </div>
-</div>
-<script src="app.js"></script>
+
+    <div class="box warn">
+      <h2>⚠️ 주의사항</h2>
+      <ul>
+        <li>예약한 글은 <b>모두에게 공개</b>돼요. 예약 전에 내용, 계정 이름, 날짜와 시간을 꼭 확인하세요.</li>
+        <li>비밀번호나 인증번호를 Claude 대화창에 넣지 마세요.</li>
+        <li>해보지 않은 경험이나 벌지 않은 수익을 쓰지 마세요.</li>
+        <li>협찬이나 제휴 링크가 있으면 글 첫머리에 광고라고 밝히세요.</li>
+        <li>다른 사람의 글은 구조만 참고하고 문장은 베끼지 마세요.</li>
+        <li>글은 2~3분 늦게 올라올 수 있어요. 바로 안 보여도 다시 올리지 마세요.</li>
+      </ul>
+    </div>
+
+    <h2 class="sec">처음 한 번만 하는 연결</h2>
+    <p class="muted">컴퓨터의 크롬에서 하세요. 스레드 계정은 <b>공개</b> 상태이고 인스타그램과 연결돼 있어야 해요.</p>
+    <div class="step"><i>1</i><div>
+      <h3>스레드에 로그인하기</h3>
+      <p><a href="https://www.threads.com" target="_blank" rel="noopener">threads.com</a>에 로그인하고, 프로필에서 <b>글을 올릴 계정이 맞는지</b> 확인하세요. 지금 로그인된 계정이 연결돼요.</p>
+    </div></div>
+    <div class="step"><i>2</i><div>
+      <h3>Buffer에 스레드 연결하기</h3>
+      <ol>
+        <li>같은 크롬에서 <a href="https://buffer.com" target="_blank" rel="noopener">buffer.com</a>에 무료로 가입하세요. 영어 설문은 <b>Skip</b>으로 넘기세요.</li>
+        <li><a href="https://publish.buffer.com/channels/connect" target="_blank" rel="noopener">채널 연결 화면</a>에서 <b>Threads</b>를 누르세요.</li>
+        <li>내 계정 이름을 확인하고 <b>계정으로 계속</b>을 누르세요. Buffer가 글 올리기, 답글 관리, 통계 보기, 글 삭제 권한을 받아요. 필요 없는 권한은 <b>액세스 권한 수정</b>에서 뺄 수 있어요.</li>
+        <li><b>Finish Connection</b>까지 눌러야 연결이 끝나요.</li>
+      </ol>
+    </div></div>
+    <div class="step"><i>3</i><div>
+      <h3>Claude에 Buffer 연결하기</h3>
+      <p><a href="https://claude.ai/plugins" target="_blank" rel="noopener">Claude 플러그인 화면</a>에서 <b>Buffer</b>를 검색해 연결하고, 2단계에서 만든 Buffer 계정으로 허용하세요.</p>
+    </div></div>
+    <div class="step"><i>4</i><div>
+      <h3>글쓰기 스킬 넣기 <em>선택</em></h3>
+      <p>강사에게 받은 <code>threads-studio.skill</code> 파일을 넣으면 Claude에서 바로 말로 시켜도 같은 방식으로 써줘요. <b>안 넣어도 이 사이트는 그대로 쓸 수 있어요.</b></p>
+      <p class="muted">Claude 설정의 Capabilities(기능)에서 Code execution and file creation을 켠 뒤, <a href="https://claude.ai/plugins" target="_blank" rel="noopener">플러그인 화면</a>에서 Add → Upload plugin을 누르세요. 메뉴가 Customize → Skills → Upload skill로 보일 수도 있어요.</p>
+    </div></div>
+    <a class="btn" href="#persona">내 페르소나부터 넣기 →</a>
+
+    <div class="box">
+      <h2>막힐 때</h2>
+      <ul>
+        <li>스레드 로그인 화면이 반복되면 여러 번 시도하지 말고, 평소 스레드를 쓰던 크롬에서 다시 하세요.</li>
+        <li>Claude에 채널이 안 나오면 <b>Finish Connection</b>을 눌렀는지 확인하고 새 대화를 여세요.</li>
+        <li>다른 계정이 연결됐다면 스레드에서 맞는 계정으로 다시 로그인하고 2단계를 다시 하세요.</li>
+        <li>예약이 안 되면 Claude가 쓴 글을 복사해 스레드 앱에서 직접 올리세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 1. 페르소나 ===== -->
+  <section id="v-persona" class="view">
+    <h1>내 페르소나</h1>
+    <p class="lead">한 번 적어두면 모든 글에 자동으로 들어가요. <b>이 브라우저에만</b> 저장되고 다른 사람에게 보이지 않아요.</p>
+    <div class="card form" id="pform">
+      <label for="pfWho">나는 어떤 사람인가요? <em>필수</em></label>
+      <input id="pfWho" type="text" placeholder="예) 동네 카페를 운영하는 3년 차 사장" />
+      <label for="pfReader">누가 읽었으면 하나요? <em>필수</em></label>
+      <input id="pfReader" type="text" placeholder="예) 카페 창업을 고민하는 30~40대" />
+      <label for="pfTopic">주로 어떤 이야기를 하나요? <em>필수</em></label>
+      <input id="pfTopic" type="text" placeholder="예) 가게 운영 이야기, 메뉴 개발, 단골 만드는 법" />
+      <label for="pfTone">말투</label>
+      <select id="pfTone">
+        <option>친구에게 말하듯 친근한 반말</option>
+        <option>부드러운 존댓말</option>
+        <option>짧고 단호한 말투</option>
+        <option>유머 있는 말투</option>
+      </select>
+      <label for="pfFacts">글에 써도 되는 내 실제 경험</label>
+      <textarea id="pfFacts" rows="4" placeholder="예) 처음 6개월은 손님이 거의 없었음. 디카페인을 넣고 오후 손님이 늘었음"></textarea>
+      <label for="pfFooter">기본 꼬리말 <span>글 맨 끝 댓글로 붙어요</span></label>
+      <textarea id="pfFooter" rows="2" placeholder="예) 카페 운영 이야기가 궁금하면 팔로우해줘"></textarea>
+      <label for="pfAvoid">쓰고 싶지 않은 말이나 주제</label>
+      <input id="pfAvoid" type="text" placeholder="예) 정치 이야기, 과장된 표현" />
+      <p class="muted">비밀번호나 전화번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+    <p id="pfNote" class="note" aria-live="polite"></p>
+    <a class="btn" href="#viral">다음: 터진 글 분석 →</a>
+  </section>
+
+  <!-- ===== 2. 터진 글 ===== -->
+  <section id="v-viral" class="view">
+    <h1>터진 글 분석</h1>
+    <p class="lead">잘 터진 글을 찾아 넣으면, 왜 터졌는지 분석해서 내 글의 틀로 써요.</p>
+
+    <div class="card">
+      <h2><i class="n">①</i> 키워드로 찾기</h2>
+      <p class="muted">관심 분야를 누르면 키워드가 나와요. 키워드를 누르면 스레드 검색 화면이 새 창으로 열려요.</p>
+      <div id="cats" class="chips"></div>
+      <div id="kws" class="chips"></div>
+      <form id="kwForm" class="row">
+        <input id="kw" type="text" aria-label="검색할 키워드" placeholder="직접 키워드 입력" />
+        <button class="ghost" type="submit">스레드에서 찾기</button>
+      </form>
+      <p class="muted"><b>고르는 기준:</b> 좋아요와 댓글이 많은 글, 최근 글, 팔로워가 적은데도 반응이 큰 글이 좋아요.</p>
+    </div>
+
+    <form id="vform" class="card form">
+      <h2><i class="n">②</i> 터진 글 넣기</h2>
+      <label for="vText">글 내용 <em>필수</em> <span>이어지는 글이 있으면 같이 붙여넣으세요</span></label>
+      <textarea id="vText" rows="7" placeholder="스레드에서 복사한 글을 붙여넣으세요"></textarea>
+      <div class="cols">
+        <div><label for="vViews">조회수</label><input id="vViews" type="text" placeholder="예) 12만" /></div>
+        <div><label for="vLikes">좋아요</label><input id="vLikes" type="text" placeholder="예) 2,300" /></div>
+        <div><label for="vReplies">댓글 수</label><input id="vReplies" type="text" placeholder="예) 180" /></div>
+      </div>
+      <label for="vComments">눈에 띄는 댓글 <span>있으면 분석이 더 정확해요</span></label>
+      <textarea id="vComments" rows="3" placeholder="예) 이거 완전 내 얘기잖아 / 저장했어요"></textarea>
+      <p id="vNote" class="note" aria-live="polite"></p>
+      <button class="btn" type="submit">보관함에 담기</button>
+    </form>
+
+    <div class="card">
+      <h2><i class="n">③</i> 내 보관함 <span id="vCount" class="cnt">0</span></h2>
+      <p class="muted">틀로 쓸 글을 고르세요. 3개까지 고르면 공통점을 찾아줘요.</p>
+      <div id="vlist"></div>
+      <p id="aNote" class="note" aria-live="polite"></p>
+      <div class="acts">
+        <button id="goCraft" class="btn" type="button">고른 글로 내 글 만들기 →</button>
+        <button id="onlyAnalyze" class="ghost" type="button">왜 터졌는지 분석만 받기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 글 만들기 ===== -->
+  <section id="v-craft" class="view">
+    <h1>글 만들기</h1>
+    <p class="lead">고른 글의 구조에 내 페르소나를 입혀 새 글을 써요.</p>
+    <div class="sum">
+      <div><b>페르소나</b><span id="sPersona"></span><a href="#persona">수정</a></div>
+      <div><b>터진 글</b><span id="sViral"></span><a href="#viral">고르기</a></div>
+    </div>
+    <div class="card form" id="cform">
+      <label for="cContent">이번 글에 담을 내용 <span>비워두면 페르소나에 맞는 주제를 제안해줘요</span></label>
+      <textarea id="cContent" rows="4" placeholder="예) 비 오는 날 매출이 떨어져서 배달 세트를 만들었던 이야기"></textarea>
+      <div class="cols">
+        <div><label for="cShape">글 형태</label><select id="cShape">
+          <option value="3">원글 + 꼬리글 2개</option>
+          <option value="1">원글만</option>
+          <option value="2">원글 + 꼬리글 1개</option>
+          <option value="4">원글 + 꼬리글 3개</option>
+        </select></div>
+        <div><label for="cNum">몇 가지로 써볼까요?</label><select id="cNum"><option>3</option><option>1</option><option>2</option><option>5</option></select></div>
+      </div>
+      <label class="chk"><input id="cFootOn" type="checkbox" checked /> 마지막에 꼬리말 붙이기</label>
+      <textarea id="cFooter" rows="2" aria-label="꼬리말" placeholder="비워두면 어울리는 꼬리말을 제안해줘요"></textarea>
+      <label class="chk"><input id="cAd" type="checkbox" /> 협찬이나 제휴 링크가 있는 글이에요 (첫머리에 광고 표시)</label>
+      <label class="chk"><input id="cWeb" type="checkbox" /> 최신 정보를 검색해서 반영하기</label>
+    </div>
+    <div class="card out">
+      <h2>완성된 요청문</h2>
+      <p class="muted">버튼을 누르면 복사되고 Claude가 열려요. 입력창에 <b>붙여넣기(Ctrl+V)</b> 하고 보내세요.</p>
+      <button id="cGo" class="btn" type="button">복사하고 Claude 열기</button>
+      <p id="cNote" class="note" aria-live="polite"></p>
+      <details><summary>요청문 미리보기</summary><textarea id="cOut" rows="16" readonly aria-label="완성된 요청문"></textarea></details>
+    </div>
+    <a class="btn sub" href="#schedule">글을 골랐다면 다음: 예약 발행 →</a>
+  </section>
+
+  <!-- ===== 4. 예약 ===== -->
+  <section id="v-schedule" class="view">
+    <h1>예약 발행</h1>
+    <p class="lead">글을 만든 <b>같은 Claude 대화</b>에 아래 문장을 붙여넣으면 Buffer에 예약돼요.</p>
+    <div class="card form" id="sform">
+      <div class="cols">
+        <div><label for="sNo">몇 번 글을 올릴까요?</label><select id="sNo"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label for="sWhen">언제 올릴까요?</label><input id="sWhen" type="datetime-local" /></div>
+      </div>
+      <div class="chips" id="quick"></div>
+      <textarea id="sOut" rows="4" readonly aria-label="예약 문장"></textarea>
+      <button id="sCopy" class="btn" type="button">예약 문장 복사하기</button>
+      <p id="sNote" class="note" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2>자주 쓰는 문장</h2>
+      <div id="phr"></div>
+      <p class="muted">예약한 글은 <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>에서도 보고, 고치고, 지울 수 있어요.</p>
+    </div>
+    <div class="box">
+      <h2>무료 플랜 한도</h2>
+      <ul>
+        <li>예약은 채널당 한 번에 10개까지 걸어둘 수 있고, 글이 올라가면 다시 채울 수 있어요.</li>
+        <li>꼬리글이 있는 글은 <b>한 번에 1개만</b> 예약할 수 있어요. 나머지는 초안으로 저장하고, 앞 글이 올라간 뒤 예약하세요.</li>
+        <li>Claude는 계정마다 사용량 한도가 있어요. 다 쓰면 잠시 기다려야 해요.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="studio.js"></script>
 </body>
 </html>

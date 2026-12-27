@@ -323,30 +323,3 @@ body {
   .studio { grid-template-columns: 1fr; }
   .preview { display: none !important; }
 }
-
-/* ===== 수강생 안내 ===== */
-.guide-only .sidebar, .guide-only .topbar { display: none; }
-.guide-only .guide { margin: 0 auto; }
-.notice h2 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
-.notice ul { margin: 8px 0 0; padding-left: 20px; }
-.notice.warn { background: #fff7ed; border-left-color: var(--accent2); }
-.notice.warn b { color: #9a3412; }
-.guide a { color: var(--accent); font-weight: 600; }
-.gtext { margin: 0 0 10px; line-height: 1.7; color: #475569; }
-.prompt { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; line-height: 1.6; }
-.prompt .mini-edit { flex-shrink: 0; }
-@media (max-width: 640px) {
-  .guide { padding: 20px 16px 48px; }
-  .guide-step { padding: 16px 14px; gap: 12px; }
-}
-
-/* ===== 페르소나 만들기 ===== */
-.pform { display: grid; gap: 6px; }
-.pform label { font-weight: 700; font-size: 13.5px; margin-top: 8px; }
-.pform label i { font-style: normal; font-size: 12px; color: var(--accent); margin-left: 4px; }
-.pform input, .pform select, .pform textarea, #pfOut { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; font: inherit; color: var(--text); background: #fff; resize: vertical; }
-.pout { margin: 18px 0 14px; padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
-.pout-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-#pfOut { line-height: 1.6; }
-.pnote { min-height: 20px; margin-top: 6px; font-size: 13px; color: #9a3412; }
-@media (max-width: 640px) { .pform input, .pform select, .pform textarea, #pfOut { font-size: 16px; } }
