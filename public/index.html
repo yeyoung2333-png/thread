@@ -27,7 +27,7 @@
 
     <div class="flow">
       <a href="#persona"><b>1</b>내 페르소나 넣기</a>
-      <a href="#viral"><b>2</b>터진 글 모아 분석</a>
+      <a href="#viral"><b>2</b>터진 글 찾아 분석</a>
       <a href="#craft"><b>3</b>내 글로 만들고 꼬리말 붙이기</a>
       <a href="#schedule"><b>4</b>예약 발행</a>
     </div>
@@ -114,22 +114,41 @@
   <!-- ===== 2. 터진 글 ===== -->
   <section id="v-viral" class="view">
     <h1>터진 글 분석</h1>
-    <p class="lead">잘 터진 글을 찾아 넣으면, 왜 터졌는지 분석해서 내 글의 틀로 써요.</p>
+    <p class="lead">터진 글을 찾아서 여기서 바로 보고, 마음에 드는 글의 구조를 내 글의 틀로 써요.</p>
 
     <div class="card">
-      <h2><i class="n">①</i> 키워드로 찾기</h2>
-      <p class="muted">관심 분야를 누르면 키워드가 나와요. 키워드를 누르면 스레드 검색 화면이 새 창으로 열려요.</p>
+      <h2><i class="n">①</i> 터진 글 자동으로 찾기</h2>
+      <p class="muted">분야를 누르거나 키워드를 적으세요. Claude가 스레드 글을 검색해서 링크, 내용, 구조를 정리해줘요.</p>
       <div id="cats" class="chips"></div>
       <div id="kws" class="chips"></div>
-      <form id="kwForm" class="row">
-        <input id="kw" type="text" aria-label="검색할 키워드" placeholder="직접 키워드 입력" />
-        <button class="ghost" type="submit">스레드에서 찾기</button>
+      <form id="kwForm">
+        <div class="row"><input id="kw" type="text" aria-label="찾을 키워드" placeholder="예) 자영업자, 체험단, 워킹맘" /></div>
+        <div class="acts">
+          <button class="btn" type="submit">Claude로 찾기</button>
+          <button id="oneShot" class="ghost" type="button">찾아서 내 글까지 한 번에</button>
+          <button id="thSearch" class="ghost" type="button">스레드 검색창 열기 ↗</button>
+        </div>
       </form>
-      <p class="muted"><b>고르는 기준:</b> 좋아요와 댓글이 많은 글, 최근 글, 팔로워가 적은데도 반응이 큰 글이 좋아요.</p>
+      <p id="kwNote" class="note" aria-live="polite"></p>
+      <div class="paste">
+        <label for="fPaste"><b>Claude 답변을 여기에 붙여넣으세요</b></label>
+        <p class="muted">답변 속 글이 아래에 실제 모습으로 나와요. 스레드 글 링크만 넣어도 돼요.</p>
+        <textarea id="fPaste" rows="4" placeholder="Claude 답변 전체 또는 https://www.threads.com/... 링크"></textarea>
+        <button id="fShow" class="btn" type="button">글 보기</button>
+        <p id="fNote" class="note" aria-live="polite"></p>
+      </div>
+      <div id="found" class="grid"></div>
     </div>
 
-    <form id="vform" class="card form">
-      <h2><i class="n">②</i> 터진 글 넣기</h2>
+    <div class="card">
+      <h2><i class="n">②</i> 반응 좋았던 글 모음</h2>
+      <p class="muted">검색하지 않고 바로 볼 수 있는 예시예요. 좋아요와 댓글 수는 각 글 맨 아래에 보여요.</p>
+      <div id="gcats" class="chips"></div>
+      <div id="gal" class="grid"></div>
+    </div>
+
+    <details class="card fold"><summary>글 내용을 직접 복사해서 넣기</summary>
+    <form id="vform" class="form">
       <label for="vText">글 내용 <em>필수</em> <span>이어지는 글이 있으면 같이 붙여넣으세요</span></label>
       <textarea id="vText" rows="7" placeholder="스레드에서 복사한 글을 붙여넣으세요"></textarea>
       <div class="cols">
@@ -141,7 +160,7 @@
       <textarea id="vComments" rows="3" placeholder="예) 이거 완전 내 얘기잖아 / 저장했어요"></textarea>
       <p id="vNote" class="note" aria-live="polite"></p>
       <button class="btn" type="submit">보관함에 담기</button>
-    </form>
+    </form></details>
 
     <div class="card">
       <h2><i class="n">③</i> 내 보관함 <span id="vCount" class="cnt">0</span></h2>
