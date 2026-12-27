@@ -17,6 +17,8 @@ const tapi = require('./threads-api');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.set('trust proxy', 1);
+require('./gate').mount(app);     // 수강생 이용코드 확인 (통과 전에는 화면과 API를 막는다)
 app.use(express.json());
 app.use(auth.sessionMiddleware); // req.user = 로그인(연동)된 스레드 사용자
 auth.mount(app);                 // /auth/threads, /auth/threads/callback, /auth/logout

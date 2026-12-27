@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Threads 스튜디오 입장</title>
+  <link rel="stylesheet" href="/studio.css" />
+  <style>
+    .gate { max-width:420px; margin:12vh auto; padding:0 16px; }
+    .gate .btn { width:100%; margin-top:10px; }
+  </style>
+</head>
+<body>
+<div class="gate">
+  <div class="logo">🧵 Threads<span>스튜디오</span></div>
+  <form id="g" class="card form">
+    <h1>수강생 입장</h1>
+    <p class="muted">신예영강사 수강생을 위한 도구예요. 안내받은 이용코드를 입력해주세요.</p>
+    <label for="code">이용코드</label>
+    <input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    <p id="m" class="note bad" role="alert"></p>
+    <button class="btn" type="submit">입장하기</button>
+    <p class="muted">한 번 입장하면 12시간 동안 쓸 수 있어요.</p>
+  </form>
+</div>
+<script>
+  const f = document.getElementById('g'), c = document.getElementById('code'), m = document.getElementById('m');
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!c.value.trim()) { m.textContent = '이용코드를 입력해주세요.'; c.focus(); return; }
+    m.textContent = '';
+    try {
+      const r = await fetch('/gate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c.value }) });
+      if (r.ok) { if (location.pathname === '/gate.html') location.replace('/' + location.hash); else location.reload(); return; }
+      m.textContent = (await r.json()).error; c.select();
+    } catch (err) { m.textContent = '연결이 잠시 끊겼어요. 다시 눌러주세요.'; }
+  };
+</script>
+</body>
+</html>
