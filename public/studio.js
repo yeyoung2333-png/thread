@@ -172,6 +172,7 @@ const metrics = (p) => [['조회수', p.views], ['좋아요', p.likes], ['댓글
 function renderPosts() {
   markCards();
   $('vCount').textContent = posts.length;
+  $('bar').hidden = !picked().length; $('barT').textContent = `틀로 쓸 글 ${picked().length}개를 골랐어요`;
   if (!posts.length) { $('vlist').replaceChildren(el('div', 'empty', '아직 담은 글이 없어요. 위에서 마음에 드는 글을 담아보세요.')); return; }
   $('vlist').replaceChildren(...posts.map((p) => {
     const row = el('div', 'item' + (p.on ? ' on' : '')), c = el('input'), l = el('label'), d = el('button', 'ghost sm', '삭제');
