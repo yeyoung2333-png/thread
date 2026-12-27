@@ -651,3 +651,10 @@ $('topicsAddBtn').addEventListener('click', () => {
 });
 
 refreshStatus();
+
+// ---------------------------------------------------------------- 시작 가이드: 예시 문장 복사
+document.querySelectorAll('.copy-prompt').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = '복사됨'; }
+  catch (e) { b.textContent = '직접 선택해 주세요'; }
+  setTimeout(() => { b.textContent = '복사'; }, 1800);
+}));

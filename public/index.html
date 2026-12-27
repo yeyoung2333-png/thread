@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Threads 스튜디오</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- 공개 사이트에서는 안내만 보여주고, 내 PC(localhost)에서는 전체 메뉴를 보여준다. -->
+  <script>
+    if (!['localhost', '127.0.0.1'].includes(location.hostname)) document.documentElement.classList.add('guide-only');
+  </script>
 </head>
 <body>
 <div class="app">
@@ -39,77 +43,106 @@
     <div class="content">
       <div class="views">
 
-        <!-- ===== 시작 가이드 (온보딩) ===== -->
+        <!-- ===== 시작 가이드 (수강생 안내 + 주의사항) ===== -->
         <section id="view-guide" class="view active">
           <div class="guide">
             <div class="guide-hero">
-              <h1>🧵 Threads 스튜디오에 오신 걸 환영해요</h1>
-              <p>잘 터진 글을 <b>수집·분석</b>하고, 그 프레임으로 <b>새 글을 생성·발행</b>하는 워크플로우 도구입니다. 시작 전에 아래 준비만 하면 됩니다.</p>
-              <div class="intro-tip">✍️ 이미 쓰고 싶은 주제가 명확하다면? 아래 준비만 마친 뒤 <b>‘📊 분석’ 탭 ③에서 키워드를 바로 입력</b>하거나 <b>‘✏️ 제작’ 탭</b>에서 곧바로 글을 써도 돼요.</div>
+              <h1>🧵 스레드 자동 예약 시작 안내</h1>
+              <p><b>Claude</b>가 글을 쓰고, <b>Buffer</b>가 정한 시간에 내 스레드에 올려줘요. 결제 카드 없이 무료 계정으로 시작할 수 있어요.</p>
+            </div>
+
+            <div class="notice warn">
+              <h2>⚠️ 주의사항</h2>
+              <ul>
+                <li>예약한 글은 <b>모두에게 공개</b>돼요. 예약 전에 내용, 계정 이름, 날짜와 시간을 꼭 확인하세요.</li>
+                <li>비밀번호나 인증번호를 Claude 대화창에 넣지 마세요.</li>
+                <li>해보지 않은 경험이나 벌지 않은 수익을 쓰지 마세요.</li>
+                <li>협찬이나 제휴 링크가 있으면 글 첫머리에 광고라고 밝히세요.</li>
+                <li>다른 사람의 글은 구조만 참고하고 문장은 베끼지 마세요.</li>
+                <li>로그인이 계속 실패하면 반복하지 마세요. 계정이 잠시 잠길 수 있어요.</li>
+              </ul>
             </div>
 
             <div class="notice">
-              <b>💳 AI 사용료는 각자 본인 부담이에요.</b>
-              이 앱의 추천·분석·생성은 <b>본인의 Anthropic(AI) API 키</b>로 동작합니다. 키는 <b>이 브라우저에만</b> 저장되고(서버에 저장되지 않음), AI 사용료는 <b>본인 Anthropic 계정</b>에 청구됩니다. 따라서 사용자마다 <b>자기 API 키를 발급</b>해 넣어야 합니다.
+              <b>준비물</b> · 컴퓨터의 크롬 / 인스타그램과 연결된 <b>공개</b> 스레드 계정 / Claude 계정 / 강사에게 받은 <code>threads-studio.skill</code> 파일
             </div>
 
             <div class="guide-step">
               <div class="gnum">1</div>
               <div class="gbody">
-                <h3>Anthropic API 키 발급하기</h3>
+                <h3>스레드에 먼저 로그인하기</h3>
                 <ol>
-                  <li><b>console.anthropic.com</b> 접속 → 회원가입/로그인</li>
-                  <li>왼쪽 메뉴 <b>Billing(결제)</b> → <b>Add credits</b>로 크레딧 충전 (선불, 예: $5~). 결제수단 등록 필요</li>
-                  <li>왼쪽 메뉴 <b>API keys</b> → <b>Create Key</b> → 이름 입력 후 생성</li>
-                  <li>생성된 키 <b><code>sk-ant-...</code></b>를 <b>복사</b> (다시 표시되지 않으니 안전하게 보관)</li>
-                  <li>이 앱의 <b>⚙️ 설정</b> → API 키 칸에 붙여넣고 <b>저장</b></li>
-                  <li>상단 배지가 <b>“API 키 OK”</b>로 바뀌면 완료 ✅</li>
+                  <li>크롬에서 <a href="https://www.threads.com" target="_blank" rel="noopener">threads.com</a>에 로그인하세요.</li>
+                  <li>프로필을 눌러 <b>글을 올릴 계정이 맞는지</b> 확인하세요. 지금 로그인된 계정이 연결돼요.</li>
                 </ol>
-                <button class="link-btn" data-view="settings">→ 설정에서 API 키 입력하기</button>
               </div>
             </div>
 
             <div class="guide-step">
               <div class="gnum">2</div>
               <div class="gbody">
-                <h3>스레드(Threads) 로그인 연동</h3>
+                <h3>Buffer에 스레드 연결하기</h3>
                 <ol>
-                  <li><b>🔗 SNS 계정 연동</b> → <b>로그인 세션 저장</b> 클릭</li>
-                  <li>열리는 Edge 창에서 스레드에 로그인 → <b>피드가 보일 때까지 끝까지</b> 완료 (발행 권한 확립)</li>
-                  <li>상단 배지가 <b>“로그인됨”</b>이 되면 완료 ✅</li>
+                  <li>같은 크롬에서 <a href="https://buffer.com" target="_blank" rel="noopener">buffer.com</a>에 무료로 가입하세요. 영어 설문은 <b>Skip</b>으로 넘기면 돼요.</li>
+                  <li><a href="https://publish.buffer.com/channels/connect" target="_blank" rel="noopener">채널 연결 화면</a>에서 <b>Threads</b>를 누르세요.</li>
+                  <li>내 계정 이름을 확인하고 <b>계정으로 계속</b>을 누르세요. Buffer가 글 올리기, 답글 관리, 통계 보기, 글 삭제 권한을 받아요. 필요 없는 권한은 <b>액세스 권한 수정</b>에서 뺄 수 있어요.</li>
+                  <li>마지막으로 <b>Finish Connection</b>까지 눌러야 연결이 끝나요.</li>
                 </ol>
-                <button class="link-btn" data-view="account">→ 계정 연동하러 가기</button>
               </div>
             </div>
 
             <div class="guide-step">
               <div class="gnum">3</div>
               <div class="gbody">
-                <h3>페르소나 입력 → 키워드 추천</h3>
+                <h3>Claude에 Buffer 연결하기</h3>
                 <ol>
-                  <li><b>📊 분석</b> 탭에서 <b>내 페르소나(브랜드 정체성)</b> 입력 → 자동 저장</li>
-                  <li><b>✨ 키워드 추천받기</b>로 나에게 맞는 검색 키워드를 추천받아 클릭</li>
-                  <li><b>기본 꼬리말</b>도 미리 저장해두면 생성 글 첫 댓글에 자동 적용</li>
+                  <li><a href="https://claude.ai/plugins" target="_blank" rel="noopener">Claude 플러그인 화면</a>에서 <b>Buffer</b>를 검색하세요.</li>
+                  <li>연결을 누르고, 2단계에서 만든 Buffer 계정으로 로그인한 뒤 허용하세요.</li>
                 </ol>
-                <button class="link-btn" data-view="analyze">→ 분석 시작하기</button>
               </div>
             </div>
 
             <div class="guide-step">
               <div class="gnum">4</div>
               <div class="gbody">
-                <h3>검색 → 분석 → 생성 → 발행</h3>
+                <h3>글쓰기 스킬 넣기</h3>
                 <ol>
-                  <li>키워드로 <b>검색</b> → 잘 터진 글의 본문·조회수·좋아요·댓글 수집</li>
-                  <li>글마다 <b>🔍 왜 터졌나 분석</b> (심리·구조·유형)</li>
-                  <li><b>✍️ 이 프레임으로 스튜디오에서 생성</b> → 내 내용으로 새 글 생성</li>
-                  <li><b>✏️ 제작</b> 스튜디오에서 <b>지금 발행</b> 또는 <b>업로드 예약</b></li>
+                  <li>Claude 설정의 <b>Capabilities(기능)</b>에서 <b>Code execution and file creation</b>을 켜세요.</li>
+                  <li><a href="https://claude.ai/plugins" target="_blank" rel="noopener">Claude 플러그인 화면</a>에서 <b>Add → Upload plugin</b>을 누르고 <code>threads-studio.skill</code> 파일을 올리세요. 메뉴가 <b>Customize → Skills → Upload skill</b>로 보일 수도 있어요.</li>
                 </ol>
-                <button class="link-btn" data-view="craft">→ 제작 스튜디오 열기</button>
               </div>
             </div>
 
-            <p class="guide-foot">준비되면 이 가이드는 왼쪽 <b>🚀 시작 가이드</b>에서 언제든 다시 볼 수 있어요.</p>
+            <div class="guide-step">
+              <div class="gnum">5</div>
+              <div class="gbody">
+                <h3>첫 글 예약하기</h3>
+                <p class="gtext">Claude에서 <b>새 대화</b>를 열고 아래 문장을 차례로 넣으세요. 괄호 안은 내 내용으로 바꾸세요.</p>
+                <div class="prompt"><span>내 Buffer 채널 보여줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
+                <div class="prompt"><span>스레드 글 3개 써줘. 나는 (하는 일)을 하고, (읽을 사람)에게 (주제) 이야기를 하고 싶어.</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
+                <div class="prompt"><span>1번 글을 내일 아침 8시에 예약해줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
+                <p class="gtext">취소하려면 예약 시간 전에 <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>에서 지우세요.</p>
+              </div>
+            </div>
+
+            <div class="notice">
+              <b>무료 플랜 한도</b>
+              <ul>
+                <li>예약은 채널당 한 번에 10개까지 걸어둘 수 있고, 글이 올라가면 다시 채울 수 있어요.</li>
+                <li>이어지는 글(원글+꼬리글)은 한 번에 1개만 예약할 수 있어요.</li>
+                <li>Claude는 계정마다 사용량 한도가 있어요. 다 쓰면 잠시 기다려야 해요.</li>
+              </ul>
+            </div>
+
+            <div class="notice">
+              <b>막힐 때</b>
+              <ul>
+                <li>스레드 로그인 화면이 반복되면 평소 스레드를 쓰던 크롬에서 다시 하세요.</li>
+                <li>Claude에 채널이 안 나오면 <b>Finish Connection</b>을 눌렀는지 확인하고 새 대화를 여세요.</li>
+                <li>다른 계정이 연결됐다면 스레드에서 맞는 계정으로 다시 로그인하고 2단계를 다시 하세요.</li>
+                <li>예약이 안 되면 Claude가 쓴 글을 복사해 스레드 앱에서 직접 올리세요.</li>
+              </ul>
+            </div>
           </div>
         </section>
 
