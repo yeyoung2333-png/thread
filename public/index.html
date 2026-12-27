@@ -116,13 +116,49 @@
             <div class="guide-step">
               <div class="gnum">5</div>
               <div class="gbody">
+                <h3>내 페르소나 만들기</h3>
+                <p class="gtext">칸을 채우면 Claude에 붙여넣을 소개가 만들어져요. 입력한 내용은 <b>이 브라우저에만</b> 저장되고 다른 사람에게 보이지 않아요.</p>
+                <div class="pform" id="pform">
+                  <label for="pfWho">나는 어떤 사람인가요? <i>필수</i></label>
+                  <input id="pfWho" type="text" placeholder="예) 동네 카페를 운영하는 3년 차 사장" />
+                  <label for="pfReader">누가 읽었으면 하나요? <i>필수</i></label>
+                  <input id="pfReader" type="text" placeholder="예) 카페 창업을 고민하는 30~40대" />
+                  <label for="pfTopic">주로 어떤 이야기를 하나요? <i>필수</i></label>
+                  <input id="pfTopic" type="text" placeholder="예) 가게 운영 이야기, 메뉴 개발, 단골 만드는 법" />
+                  <label for="pfTone">말투</label>
+                  <select id="pfTone">
+                    <option>친구에게 말하듯 친근한 반말</option>
+                    <option>부드러운 존댓말</option>
+                    <option>짧고 단호한 말투</option>
+                    <option>유머 있는 말투</option>
+                  </select>
+                  <label for="pfFacts">글에 써도 되는 내 실제 경험</label>
+                  <textarea id="pfFacts" rows="3" placeholder="예) 처음 6개월은 손님이 거의 없었음. 디카페인을 넣고 오후 손님이 늘었음"></textarea>
+                  <label for="pfFooter">글 끝에 붙일 꼬리말</label>
+                  <input id="pfFooter" type="text" placeholder="예) 카페 운영 이야기가 궁금하면 팔로우해줘" />
+                  <label for="pfAvoid">쓰고 싶지 않은 말이나 주제</label>
+                  <input id="pfAvoid" type="text" placeholder="예) 정치 이야기, 과장된 표현" />
+                </div>
+                <div class="pout">
+                  <div class="pout-head"><b>완성된 내 소개</b><button type="button" id="pfCopy" class="primary-btn small">복사하기</button></div>
+                  <textarea id="pfOut" rows="9" readonly aria-label="완성된 내 소개"></textarea>
+                  <div id="pfNote" class="pnote" aria-live="polite"></div>
+                </div>
+                <p class="gtext">Claude에서 새 대화를 열 때마다 <b>맨 처음에 붙여넣으세요.</b> 비밀번호나 전화번호 같은 개인정보는 적지 마세요.</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="gnum">6</div>
+              <div class="gbody">
                 <h3>첫 글 예약하기</h3>
-                <p class="gtext">Claude에서 <b>새 대화</b>를 열고 아래 문장을 차례로 넣으세요. 괄호 안은 내 내용으로 바꾸세요.</p>
+                <p class="gtext">Claude에서 <b>새 대화</b>를 열고 <b>5단계에서 복사한 내 소개</b>를 먼저 넣으세요. 그다음 아래 문장을 차례로 넣으세요.</p>
                 <div class="prompt"><span>내 Buffer 채널 보여줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <div class="prompt"><span>스레드 글 3개 써줘. 나는 (하는 일)을 하고, (읽을 사람)에게 (주제) 이야기를 하고 싶어.</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
+                <div class="prompt"><span>내 소개에 맞는 스레드 글감 5개 추천해줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
+                <div class="prompt"><span>1번 글감으로 스레드 글 3개 써줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
                 <div class="prompt"><span>1번 글을 원글 1개와 꼬리글 2개로 이어지게 바꿔줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
                 <div class="prompt"><span>1번 글을 내일 아침 8시에 예약해줘</span><button type="button" class="mini-edit copy-prompt">복사</button></div>
-                <p class="gtext">취소하려면 예약 시간 전에 <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>에서 지우세요.</p>
+                <p class="gtext">글은 2~3분 늦게 올라올 수 있어요. 바로 안 보여도 다시 올리지 마세요. 취소하려면 예약 시간 전에 <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>에서 지우세요.</p>
               </div>
             </div>
 

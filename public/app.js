@@ -658,3 +658,31 @@ document.querySelectorAll('.copy-prompt').forEach((b) => b.addEventListener('cli
   catch (e) { b.textContent = '직접 선택해 주세요'; }
   setTimeout(() => { b.textContent = '복사'; }, 1800);
 }));
+
+// ---------------------------------------------------------------- 시작 가이드: 내 페르소나 만들기 (이 브라우저에만 저장)
+(() => {
+  const F = [['pfWho', '나는'], ['pfReader', '읽을 사람'], ['pfTopic', '주로 하는 이야기'], ['pfTone', '말투'],
+    ['pfFacts', '써도 되는 실제 경험'], ['pfFooter', '꼬리말'], ['pfAvoid', '쓰지 않을 것']];
+  const KEY = 'threadsPersona';
+  const val = (id) => $(id).value.trim();
+  const build = () => {
+    const rows = F.filter(([id]) => val(id)).map(([id, l]) => `- ${l}: ${val(id)}`);
+    return `[내 스레드 페르소나]\n${rows.join('\n')}\n\n앞으로 이 대화에서 스레드 글을 쓸 때 이 내용을 기준으로 해줘. 여기에 없는 경험이나 숫자는 지어내지 말고, 필요하면 나에게 물어봐.`;
+  };
+  const render = () => { $('pfOut').value = build(); };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    F.forEach(([id]) => { if (saved[id]) $(id).value = saved[id]; });
+  } catch (e) {}
+  render();
+  $('pform').addEventListener('input', () => {
+    render(); $('pfNote').textContent = '';
+    try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(F.map(([id]) => [id, $(id).value])))); } catch (e) {}
+  });
+  $('pfCopy').addEventListener('click', async () => {
+    const miss = ['pfWho', 'pfReader', 'pfTopic'].find((id) => !val(id));
+    if (miss) { $('pfNote').textContent = '필수 칸 3개를 먼저 채워주세요.'; $(miss).focus(); return; }
+    try { await navigator.clipboard.writeText($('pfOut').value); $('pfNote').textContent = '복사했어요. Claude 새 대화에 붙여넣으세요.'; }
+    catch (e) { $('pfOut').select(); $('pfNote').textContent = '자동 복사가 안 돼요. 선택된 글을 직접 복사해주세요.'; }
+  });
+})();
